@@ -23,8 +23,12 @@ const App = () => {
 
       <ToastContainer />
 
-      <Navbar />
+      {/* Global Sticky Navbar - All Pages */}
+      <header className="sticky top-0 z-50 w-full bg-white">
+        <Navbar />
+      </header>
 
+      {/* All Page Routes */}
       <Routes>
 
         <Route path='/' element={<Home />} />
@@ -33,7 +37,6 @@ const App = () => {
         <Route path='/doctor' element={<Doctor />} />
         <Route path='/doctor/:speciality' element={<Doctor />} />
 
-        {/* Support plural URLs also */}
         <Route path='/doctors' element={<Doctor />} />
         <Route path='/doctors/:speciality' element={<Doctor />} />
 
