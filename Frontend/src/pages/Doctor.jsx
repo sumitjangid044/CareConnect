@@ -75,10 +75,6 @@ const Doctor = () => {
     return (
         <div>
 
-            <p className='text-gray-600'>
-               speciality Category.
-            </p>
-
             <div className='flex flex-col sm:flex-row items-start gap-5 mt-5'>
 
                 {/* Mobile Filter Button */}
@@ -91,41 +87,51 @@ const Doctor = () => {
                     Filters
                 </button>
 
-                {/* Sticky Speciality Filter */}
-                <div
-                    className={`flex-col gap-4 text-sm text-gray-600 ${
-                        showFilter ? 'flex' : 'hidden sm:flex'
-                    } sm:sticky sm:top-24 sm:self-start`}
-                >
+                {/* Sticky Speciality Sidebar */}
+                <div className='flex flex-col gap-4 sm:sticky sm:top-24 sm:self-start sm:shrink-0 sm:z-40 sm:bg-white'>
 
-                    {specialities.map((item, i) => (
+                    {/* Category Heading */}
+                    <p className='text-gray-600'>
+                        Speciality Category.
+                    </p>
 
-                        <p
-                            key={i}
-                            onClick={() => {
+                    {/* Speciality Filter */}
+                    <div
+                        className={`flex-col gap-4 text-sm text-gray-600 ${
+                            showFilter ? 'flex' : 'hidden sm:flex'
+                        }`}
+                    >
 
-                                const isActive = speciality &&
+                        {specialities.map((item, i) => (
+
+                            <p
+                                key={i}
+                                onClick={() => {
+
+                                    const isActive = speciality &&
+                                        isSameSpeciality(item, speciality)
+
+                                    navigate(
+                                        isActive
+                                            ? '/doctors'
+                                            : `/doctors/${item}`
+                                    )
+
+                                    setShowFilter(false)
+                                }}
+                                className={`px-4 py-2 border rounded cursor-pointer hover:bg-gray-100 ${
+                                    speciality &&
                                     isSameSpeciality(item, speciality)
+                                        ? "bg-indigo-100 text-black"
+                                        : ""
+                                }`}
+                            >
+                                {item}
+                            </p>
 
-                                navigate(
-                                    isActive
-                                        ? '/doctors'
-                                        : `/doctors/${item}`
-                                )
+                        ))}
 
-                                setShowFilter(false)
-                            }}
-                            className={`px-4 py-2 border rounded cursor-pointer hover:bg-gray-100 ${
-                                speciality &&
-                                isSameSpeciality(item, speciality)
-                                    ? "bg-indigo-100 text-black"
-                                    : ""
-                            }`}
-                        >
-                            {item}
-                        </p>
-
-                    ))}
+                    </div>
 
                 </div>
 
