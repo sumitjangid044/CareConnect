@@ -62,6 +62,7 @@ const Doctor = () => {
 
     }, [doctors, speciality])
 
+    // Speciality list
     const specialities = [
         "General physician",
         "Gynecologist",
@@ -90,21 +91,26 @@ const Doctor = () => {
                     Filters
                 </button>
 
-                {/* Speciality Filter */}
-                <div className={`flex-col gap-4 text-sm text-gray-600 ${
-                    showFilter ? 'flex' : 'hidden sm:flex'
-                }`}>
+                {/* Sticky Speciality Filter */}
+                <div
+                    className={`flex-col gap-4 text-sm text-gray-600 ${
+                        showFilter ? 'flex' : 'hidden sm:flex'
+                    } sm:sticky sm:top-24 sm:self-start`}
+                >
 
                     {specialities.map((item, i) => (
 
                         <p
                             key={i}
                             onClick={() => {
+
                                 const isActive = speciality &&
                                     isSameSpeciality(item, speciality)
 
                                 navigate(
-                                    isActive ? '/doctors' : `/doctors/${item}`
+                                    isActive
+                                        ? '/doctors'
+                                        : `/doctors/${item}`
                                 )
 
                                 setShowFilter(false)
