@@ -76,7 +76,7 @@ const Doctor = () => {
         <div>
 
             <p className='text-gray-600'>
-                Browse through the doctors speciality.
+               speciality Category.
             </p>
 
             <div className='flex flex-col sm:flex-row items-start gap-5 mt-5'>
