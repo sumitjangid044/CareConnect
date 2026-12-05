@@ -6,12 +6,9 @@ const Footer = () => {
     return (
         <footer className='w-full mt-10'>
 
+            {/* Main Footer Container */}
             <div className='max-w-7xl mx-auto px-4 md:px-8'>
 
-                {/* Top Border */}
-                <div className='border-t border-gray-300'></div>
-
-                {/* Footer Content */}
                 <div className='grid grid-cols-1 sm:grid-cols-[3fr_1fr_1fr] gap-10 md:gap-14 py-8 text-sm'>
 
                     {/* Left Section */}
@@ -60,8 +57,8 @@ const Footer = () => {
 
                 </div>
 
-                {/* Bottom Border & Copyright */}
-                <div className='border-t border-gray-300'>
+                {/* Copyright Section */}
+                <div className='border-t border-gray-400'>
                     <p className='py-5 text-sm text-center text-gray-700'>
                         Copyright 2024@ CareConnect - All Right Reserved.
                     </p>
